@@ -1,0 +1,29 @@
+Monitoreo en vivo
+
+        Endpoint GET /api/rooms con todas las salas activas: código, fase, admin, cantidad y lista de jugadores.
+
+        Página static/admin.html (entra desde el link “Ver monitoreo” en la cabecera o yendo a /admin.html).
+
+        Script static/admin.js que refresca cada 3 segundos el estado de salas y el registro.
+
+Registro histórico (en memoria)
+
+        Endpoint GET /api/registry devuelve para cada sala creada:
+
+        createdAt, closedAt (cuando queda vacía),
+
+        rounds (rondas terminadas),
+
+        winners (historial de ganadores con palabra y fecha),
+
+        participants (todas las personas que pasaron por la sala, aunque ya no estén conectadas).
+
+        Se actualiza automáticamente cuando:
+
+        se crea/reabre una sala,
+
+        alguien entra (se agrega a participants),
+
+        alguien gana (se incrementa rounds y se agrega {player, word, at}),
+
+        la sala queda vacía (se setea closedAt) y se elimina del mapa de salas activas.
